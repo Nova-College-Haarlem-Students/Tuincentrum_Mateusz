@@ -15,6 +15,7 @@
             <nav>
                 <a href="/planten">Planten</a>
                 <a href="/afdelingen">Afdelingen</a>
+                <a href="{{ route('planten.create') }}">Nieuwe plant</a>
             </nav>
         </div>
     </header>
