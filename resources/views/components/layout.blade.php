@@ -21,7 +21,9 @@
     </header>
 
     <main class="pagina">
-        {{ $slot }}
+        @if(session('success'))
+            <div class="melding melding-succes">{{ session('success') }}</div>
+        @endif
     </main>
 
     <footer>

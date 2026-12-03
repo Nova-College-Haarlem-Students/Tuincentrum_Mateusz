@@ -324,3 +324,33 @@ footer {
     background: #fee2e2;
     border: 1px solid #fecaca;
 }
+
+/* Knoppen op de detailpagina */
+.acties {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.acties form {
+    margin: 0;
+}
+
+.acties .knop {
+    margin-right: 0;
+}
+
+a.knop {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.knop-gevaar {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.knop-gevaar:hover {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+}

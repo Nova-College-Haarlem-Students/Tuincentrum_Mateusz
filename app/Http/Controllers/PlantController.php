@@ -60,15 +60,20 @@ public function store(Request $request)
      */
     public function edit(Plant $plant)
     {
-        //
+        $afdelingen = Afdeling::all();
+        $kwekers = Kweker::all();
+
+        return view('planten.edit', compact('plant', 'afdelingen', 'kwekers'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Plant $plant)
     {
-        //
+        $validated = $this->valideer($request);
+
+        $plant->update($validated);
+
+        return redirect()->route('planten.show', $plant)
+            ->with('success', 'Plant succesvol bijgewerkt!');
     }
 
     /**
@@ -76,7 +81,10 @@ public function store(Request $request)
      */
     public function destroy(Plant $plant)
     {
-        //
+        $plant->delete();
+
+        return redirect()->route('planten.index')
+            ->with('success', 'Plant succesvol verwijderd.');
     }
 
     private function valideer(Request $request)

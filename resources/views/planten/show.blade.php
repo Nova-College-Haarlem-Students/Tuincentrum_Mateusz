@@ -27,5 +27,17 @@
         </p>
     </div>
 
-    <a href="{{ route('planten.index') }}" class="terug">← Terug naar alle planten</a>
+    <div class="acties">
+    <a href="{{ route('planten.edit', $plant) }}" class="knop">Aanpassen</a>
+
+    <form action="{{ route('planten.destroy', $plant) }}"
+          method="POST"
+          onsubmit="return confirm('Weet je zeker dat je deze plant wilt verwijderen?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="knop knop-gevaar">Verwijderen</button>
+    </form>
+</div>
+
+<a href="{{ route('planten.index') }}" class="terug">← Terug naar alle planten</a>
 </x-layout>
