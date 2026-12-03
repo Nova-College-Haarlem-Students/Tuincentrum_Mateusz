@@ -10,9 +10,16 @@ class PlantController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $planten = Plant::with('afdeling')->get();
+        $query = Plant::with('afdeling');
+
+        if ($request->filled('zoek')) {
+            $query->where('nederlandse_naam', 'like', '%' . $request->zoek . '%');
+        }
+
+        $planten = $query->get();
+
         return view('planten.index', compact('planten'));
     }
 
