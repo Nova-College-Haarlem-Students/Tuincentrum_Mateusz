@@ -36,7 +36,7 @@ class PlantController extends Controller
      */
     public function show(Plant $plant)
     {
-        //
+        return view('planten.show', compact('plant'));
     }
 
     /**

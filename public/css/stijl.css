@@ -1,0 +1,43 @@
+/* Links */
+a {
+    color: #059669;
+}
+
+.plant-kaart h2 a {
+    color: #065f46;
+    text-decoration: none;
+}
+
+.plant-kaart h2 a:hover {
+    color: #059669;
+    text-decoration: underline;
+}
+
+/* Detailpagina */
+.detail-kaart {
+    max-width: 600px;
+    margin-bottom: 24px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+}
+
+.detail-kaart p {
+    margin: 0 0 14px;
+}
+
+.detail-kaart p:last-child {
+    margin-bottom: 0;
+}
+
+.terug {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.terug:hover {
+    text-decoration: underline;
+}
