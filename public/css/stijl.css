@@ -1,16 +1,158 @@
-/* Links */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(135deg, #f0fdf4, #ffffff);
+    min-height: 100vh;
+}
+
 a {
     color: #059669;
 }
 
-.plant-kaart h2 a {
+/* Kop met logo en navigatie */
+.kop {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 10px 0;
+}
+
+.kop-inhoud {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 24px 30px;
+    background: linear-gradient(135deg, #e6f4ee, #dcf5e7);
+    border: 1px solid #c9efd9;
+    border-radius: 16px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(90deg, #047857, #10b981);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    margin-right: 20px;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #059669;
+}
+
+/* Pagina-inhoud */
+.pagina {
+    max-width: 1140px;
+    margin: 40px auto;
+    padding: 0 10px;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: 36px;
+    color: #047857;
+}
+
+.beschrijving {
+    margin: -12px 0 24px;
+    color: #475569;
+}
+
+/* Kaarten in rijen van 3 */
+.planten-raster,
+.afdelingen-raster {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.plant-kaart,
+.afdeling-kaart {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plant-kaart:hover,
+.afdeling-kaart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+}
+
+.plant-kaart h2,
+.afdeling-kaart h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #065f46;
+}
+
+.plant-kaart h2 a,
+.afdeling-kaart h2 a {
     color: #065f46;
     text-decoration: none;
 }
 
-.plant-kaart h2 a:hover {
+.plant-kaart h2 a:hover,
+.afdeling-kaart h2 a:hover {
     color: #059669;
     text-decoration: underline;
+}
+
+.afdeling-kaart p {
+    margin: 0 0 12px;
+    color: #475569;
+}
+
+.aantal {
+    font-weight: 600;
+    color: #059669;
+}
+
+.afdeling {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.prijs {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #059669;
+}
+
+.voorraad {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.op-voorraad {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.uitverkocht {
+    background: #fee2e2;
+    color: #991b1b;
 }
 
 /* Detailpagina */
@@ -40,4 +182,21 @@ a {
 
 .terug:hover {
     text-decoration: underline;
+}
+
+footer {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 10px 40px;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Op een smal scherm één kaart per rij */
+@media (max-width: 800px) {
+    .planten-raster,
+    .afdelingen-raster {
+        grid-template-columns: 1fr;
+    }
 }

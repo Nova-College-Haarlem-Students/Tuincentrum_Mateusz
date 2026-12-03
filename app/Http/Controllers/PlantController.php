@@ -12,7 +12,8 @@ class PlantController extends Controller
      */
     public function index()
     {
-        //
+        $planten = Plant::with('afdeling')->get();
+        return view('planten.index', compact('planten'));
     }
 
     /**

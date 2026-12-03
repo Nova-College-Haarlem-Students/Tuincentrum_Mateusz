@@ -11,9 +11,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Volgorde is belangrijk: planten verwijzen naar de andere tabellen
         $this->call([
-
+            AfdelingSeeder::class,
+            KwekerSeeder::class,
+            PlantSeeder::class,
         ]);
     }
 }
